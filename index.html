@@ -1,0 +1,478 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>RAKY リスクアセスメント KY 活動表</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/print.css" media="print">
+  <!-- Tab icon -->
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png">
+  <!-- iPhone/iPad home screen icon -->
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <!-- PWA manifest -->
+  <link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>RAKY リスクアセスメント KY 活動表</h1>
+      <p class="brand-note">入力 → 注意事項同意 → プレビュー/印刷/共有</p>
+    </div>
+    <div class="status">
+      <span class="status-chip" id="pwa-status">オフライン対応: 準備中</span>
+      <span class="status-chip" id="step-status">Step 1 / 3</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <nav class="step-nav" aria-label="ステップナビゲーション">
+      <a class="step-link" href="#step1" data-step="1" data-step-link>Step1 入力</a>
+      <a class="step-link" href="#step2" data-step="2" data-step-link>Step2 注意事項</a>
+      <a class="step-link" href="#step3" data-step="3" data-step-link>Step3 プレビュー</a>
+    </nav>
+
+    <section id="step1" class="step-panel" data-step="1">
+      <form id="ky-form" novalidate>
+        <div class="form-card error-summary" id="step1-error-summary" aria-live="polite" hidden>
+          <div class="error-summary-header">
+            <div class="error-summary-title" id="error-summary-title">未入力: 0件</div>
+            <button type="button" id="scroll-to-first-error" class="ghost small" hidden>最初の未入力へ</button>
+          </div>
+          <ul class="error-summary-list" id="error-summary-list"></ul>
+        </div>
+        <div class="form-card">
+          <h2>A. 作業当日情報</h2>
+          <fieldset class="field" data-field="weather">
+            <legend class="field-label">天候<span class="required">*</span></legend>
+            <div class="radio-row">
+              <label><input type="radio" name="weather" value="晴">晴</label>
+              <label><input type="radio" name="weather" value="曇">曇</label>
+              <label><input type="radio" name="weather" value="雨">雨</label>
+              <label><input type="radio" name="weather" value="雪">雪</label>
+              <label><input type="radio" name="weather" value="その他">その他</label>
+            </div>
+            <div class="inline-input" data-weather-other>
+              <input type="text" id="weather-other" name="weatherOther" maxlength="12" placeholder="その他の天候（12文字まで）" disabled>
+              <span class="char-counter" id="weather-counter">0/12</span>
+            </div>
+            <span class="field-error" data-error-for="weather"></span>
+          </fieldset>
+        </div>
+
+        <div class="form-card">
+          <h2>B. 概要 / 現場内容</h2>
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label">リーダー 姓<span class="required">*</span></span>
+              <input type="text" id="leader-last" name="leaderLast" data-field="leaderLast" autocomplete="family-name" required>
+              <span class="field-error" data-error-for="leaderLast"></span>
+            </label>
+            <label class="field">
+              <span class="field-label">リーダー 名<span class="required">*</span></span>
+              <input type="text" id="leader-first" name="leaderFirst" data-field="leaderFirst" autocomplete="given-name" required>
+              <span class="field-error" data-error-for="leaderFirst"></span>
+            </label>
+            <label class="field full">
+              <span class="field-label">現場名<span class="required">*</span></span>
+              <input type="text" id="site" name="site" data-field="site" required>
+              <span class="field-error" data-error-for="site"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2>C. 概要 / 作業内容</h2>
+          <label class="field full">
+            <span class="field-label">作業概要<span class="required">*</span></span>
+            <textarea id="summary" name="summary" rows="2" data-field="summary" required></textarea>
+            <span class="field-error" data-error-for="summary"></span>
+          </label>
+
+          <div class="table-card">
+            <div class="table-head">
+              <div>作業内容</div>
+              <div>場所又は対象箇所</div>
+              <div>担当者（姓/名）</div>
+            </div>
+
+            <div class="table-row" data-row="1" data-work-row="1">
+              <div><textarea name="workPlan1" data-field="workPlan1" rows="2" placeholder="作業内容 1" required></textarea></div>
+              <div><textarea name="place1" data-field="place1" rows="2" placeholder="場所 1" required></textarea></div>
+              <div class="table-cell"><span class="table-label"><span class="sr-label"></span>担当者</span><div class="name-split"><input type="text" name="ownerLast1" data-field="ownerLast1" placeholder="姓" required><input type="text" name="ownerFirst1" data-field="ownerFirst1" placeholder="名" required></div></div>
+            </div>
+            <div class="table-row" data-row="2" data-work-row="2" hidden>
+              <div><textarea name="workPlan2" data-field="workPlan2" rows="2" placeholder="作業内容 2" disabled></textarea></div>
+              <div><textarea name="place2" data-field="place2" rows="2" placeholder="場所 2" disabled></textarea></div>
+              <div class="table-cell"><span class="table-label"><span class="sr-label"></span>担当者</span><div class="name-split"><input type="text" name="ownerLast2" data-field="ownerLast2" placeholder="姓" disabled><input type="text" name="ownerFirst2" data-field="ownerFirst2" placeholder="名" disabled></div></div>
+            </div>
+            <div class="table-row" data-row="3" data-work-row="3" hidden>
+              <div><textarea name="workPlan3" data-field="workPlan3" rows="2" placeholder="作業内容 3" disabled></textarea></div>
+              <div><textarea name="place3" data-field="place3" rows="2" placeholder="場所 3" disabled></textarea></div>
+              <div class="table-cell"><span class="table-label"><span class="sr-label"></span>担当者</span><div class="name-split"><input type="text" name="ownerLast3" data-field="ownerLast3" placeholder="姓" disabled><input type="text" name="ownerFirst3" data-field="ownerFirst3" placeholder="名" disabled></div></div>
+            </div>
+            <div class="table-row" data-row="4" data-work-row="4" hidden>
+              <div><textarea name="workPlan4" data-field="workPlan4" rows="2" placeholder="作業内容 4" disabled></textarea></div>
+              <div><textarea name="place4" data-field="place4" rows="2" placeholder="場所 4" disabled></textarea></div>
+              <div class="table-cell"><span class="table-label"><span class="sr-label"></span>担当者</span><div class="name-split"><input type="text" name="ownerLast4" data-field="ownerLast4" placeholder="姓" disabled><input type="text" name="ownerFirst4" data-field="ownerFirst4" placeholder="名" disabled></div></div>
+            </div>
+            <div class="table-row" data-row="5" data-work-row="5" hidden>
+              <div><textarea name="workPlan5" data-field="workPlan5" rows="2" placeholder="作業内容 5" disabled></textarea></div>
+              <div><textarea name="place5" data-field="place5" rows="2" placeholder="場所 5" disabled></textarea></div>
+              <div class="table-cell"><span class="table-label"><span class="sr-label"></span>担当者</span><div class="name-split"><input type="text" name="ownerLast5" data-field="ownerLast5" placeholder="姓" disabled><input type="text" name="ownerFirst5" data-field="ownerFirst5" placeholder="名" disabled></div></div>
+            </div>
+          </div>
+          <div class="row-actions">
+            <button type="button" id="add-work-row" class="ghost small" hidden>＋作業内容を追加（任意）</button>
+          </div>
+          <div class="field-error" data-error-for="workTable"></div>
+        </div>
+
+        <div class="form-card">
+          <h2>D. 危険要因となる作業内容の有無<span class="required">*</span></h2>
+          <div class="field" data-field="hazards">
+            <div id="hazard-list" class="hazard-list"></div>
+            <div class="inline-input" data-hazard-other>
+              <input type="text" id="hazard-other" name="hazardOther" maxlength="20" placeholder="その他（20文字まで）" disabled>
+              <span class="char-counter" id="hazard-counter">0/20</span>
+            </div>
+            <div class="field-error" data-error-for="hazards"></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2>作業前チェック</h2>
+          <div class="check-grid">
+            <label><input type="checkbox" name="precheck1" data-field="precheck1"> 作業場所の安全確認 → <span class="yoshi">ヨシ！</span></label>
+            <label><input type="checkbox" name="precheck2" data-field="precheck2"> 作業人員の健康状態 → <span class="yoshi">ヨシ！</span></label>
+            <label><input type="checkbox" name="precheck3" data-field="precheck3"> 適切な保護具と資格 → <span class="yoshi">ヨシ！</span></label>
+            <div class="check-other">
+              <input type="text" id="precheck-other-text" name="precheckOtherText" placeholder="ほか（任意）">
+              <label class="inline-check" data-precheck-other>
+                <input type="checkbox" name="precheckOther" data-field="precheckOther"> <span id="precheck-other-label">ほか</span> → <span class="yoshi">ヨシ！</span>
+              </label>
+            </div>
+          </div>
+          <div class="field-error" data-error-for="precheck"></div>
+          <label class="field full">
+            <span class="field-label">コメント</span>
+            <textarea id="precheck-comment" name="precheckComment" rows="2" placeholder="任意"></textarea>
+          </label>
+        </div>
+
+        <div class="form-card">
+          <h2>リスクアセスメント KY 活動</h2>
+          <div class="risk-table">
+            <div class="risk-head">
+              <div>起こりうる危険はこれだ！</div>
+              <div>可能性</div>
+              <div>重大性</div>
+              <div>リスク</div>
+              <div>だから私たちはこうする！</div>
+            </div>
+
+            <div class="risk-row" data-risk-row="1">
+              <div class="risk-cell">
+                <span class="risk-label">起こりうる危険</span>
+                <textarea name="riskHazard1" data-field="riskHazard1" rows="2" required></textarea>
+              </div>
+              <div class="risk-cell">
+                <span class="risk-label">可能性</span>
+                <select name="riskPossibility1" data-field="riskPossibility1" required>
+                  <option value="">-</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </div>
+              <div class="risk-cell">
+                <span class="risk-label">重大性</span>
+                <select name="riskSeverity1" data-field="riskSeverity1" required>
+                  <option value="">-</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </div>
+              <div class="risk-cell risk-score">
+                <span class="risk-label">リスク</span>
+                <input type="text" class="risk-chip risk-input" name="riskScore1" data-field="riskScore1" readonly>
+              </div>
+              <div class="risk-cell">
+                <span class="risk-label">対策</span>
+                <textarea name="riskAction1" data-field="riskAction1" rows="2" required></textarea>
+              </div>
+            </div>
+
+            <div class="risk-row" data-risk-row="2">
+              <div class="risk-cell">
+                <span class="risk-label">起こりうる危険</span>
+                <textarea name="riskHazard2" data-field="riskHazard2" rows="2" required></textarea>
+              </div>
+              <div class="risk-cell">
+                <span class="risk-label">可能性</span>
+                <select name="riskPossibility2" data-field="riskPossibility2" required>
+                  <option value="">-</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </div>
+              <div class="risk-cell">
+                <span class="risk-label">重大性</span>
+                <select name="riskSeverity2" data-field="riskSeverity2" required>
+                  <option value="">-</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </div>
+              <div class="risk-cell risk-score">
+                <span class="risk-label">リスク</span>
+                <input type="text" class="risk-chip risk-input" name="riskScore2" data-field="riskScore2" readonly>
+              </div>
+              <div class="risk-cell">
+                <span class="risk-label">対策</span>
+                <textarea name="riskAction2" data-field="riskAction2" rows="2" required></textarea>
+              </div>
+            </div>
+
+            <div class="risk-row" data-risk-row="3">
+              <div class="risk-cell">
+                <span class="risk-label">起こりうる危険</span>
+                <textarea name="riskHazard3" data-field="riskHazard3" rows="2" required></textarea>
+              </div>
+              <div class="risk-cell">
+                <span class="risk-label">可能性</span>
+                <select name="riskPossibility3" data-field="riskPossibility3" required>
+                  <option value="">-</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </div>
+              <div class="risk-cell">
+                <span class="risk-label">重大性</span>
+                <select name="riskSeverity3" data-field="riskSeverity3" required>
+                  <option value="">-</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </div>
+              <div class="risk-cell risk-score">
+                <span class="risk-label">リスク</span>
+                <input type="text" class="risk-chip risk-input" name="riskScore3" data-field="riskScore3" readonly>
+              </div>
+              <div class="risk-cell">
+                <span class="risk-label">対策</span>
+                <textarea name="riskAction3" data-field="riskAction3" rows="2" required></textarea>
+              </div>
+            </div>
+
+          </div>
+          <div class="field-error" data-error-for="risk"></div>
+        </div>
+
+        <div class="form-card">
+          <h2>参加者サイン</h2>
+          <div class="sign-grid">
+            <div class="sign-row name-split" data-sign-row="1">
+              <input type="text" id="sign-leader-last" name="signLast1" data-field="signLast1" placeholder="姓" readonly>
+              <input type="text" id="sign-leader-first" name="signFirst1" data-field="signFirst1" placeholder="名" readonly>
+            </div>
+            <div class="sign-row name-split" data-sign-row="2" hidden>
+              <input type="text" name="signLast2" data-field="signLast2" placeholder="姓">
+              <input type="text" name="signFirst2" data-field="signFirst2" placeholder="名">
+            </div>
+            <div class="sign-row name-split" data-sign-row="3" hidden>
+              <input type="text" name="signLast3" data-field="signLast3" placeholder="姓">
+              <input type="text" name="signFirst3" data-field="signFirst3" placeholder="名">
+            </div>
+            <div class="sign-row name-split" data-sign-row="4" hidden>
+              <input type="text" name="signLast4" data-field="signLast4" placeholder="姓">
+              <input type="text" name="signFirst4" data-field="signFirst4" placeholder="名">
+            </div>
+            <div class="sign-row name-split" data-sign-row="5" hidden>
+              <input type="text" name="signLast5" data-field="signLast5" placeholder="姓">
+              <input type="text" name="signFirst5" data-field="signFirst5" placeholder="名">
+            </div>
+            <div class="sign-row name-split" data-sign-row="6" hidden>
+              <input type="text" name="signLast6" data-field="signLast6" placeholder="姓">
+              <input type="text" name="signFirst6" data-field="signFirst6" placeholder="名">
+            </div>
+          </div>
+          <div class="row-actions">
+            <button type="button" id="add-sign-row" class="ghost small" hidden>＋参加者を追加（任意）</button>
+          </div>
+          <div class="field-error" data-error-for="sign"></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="to-step2" class="primary">注意事項へ</button>
+          <button type="button" id="show-errors" class="ghost">未入力箇所を表示</button>
+          <button type="reset" class="ghost">クリア</button>
+          <button type="button" id="reset-all" class="ghost">初期化</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="step2" class="step-panel" data-step="2" hidden>
+      <div class="form-card">
+        <h2>危険要因 注意事項の同意</h2>
+        <p class="note">選択された作業内容には危険が含まれることを認識し、「確認しました」を全てチェックしてください。</p>
+        <div id="hazard-acknowledge" class="hazard-acknowledge"></div>
+        <div class="form-actions">
+          <button type="button" id="back-to-step1" class="ghost">入力に戻る</button>
+          <button type="button" id="to-step3" class="primary" disabled>プレビューへ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="step3" class="step-panel" data-step="3" hidden>
+      <div class="preview-actions">
+        <div class="preview-buttons">
+          <button type="button" id="back-to-step2" class="ghost">注意事項へ戻る</button>
+          <button type="button" id="show-step3-errors" class="ghost" hidden>未入力箇所を表示（Step1へ戻る）</button>
+        </div>
+        <div class="preview-buttons">
+          <button type="button" id="print-button" class="primary">印刷/PDF</button>
+          <button type="button" id="png-button" class="primary">PNG共有/保存</button>
+        </div>
+      </div>
+      <p class="print-note">横向き印刷で保存してください。</p>
+
+      <div class="preview-wrap">
+        <div class="paper-stage" id="paper-stage">
+          <section id="paper" class="sheet-landscape sheet-a4">
+          <div id="export-fit" class="sheet-fit">
+          <header class="print-header">
+            <div class="print-title">RAKY リスクアセスメント KY 活動表</div>
+            <div class="print-meta">
+              <div class="print-company">株式会社テルミック</div>
+              <div class="print-date" id="print-date"></div>
+              <div class="print-weather" id="print-weather"></div>
+            </div>
+          </header>
+
+          <div class="sheet-upper">
+            <section class="print-section">
+              <h3>現場内容</h3>
+              <div class="print-grid">
+                <div><strong>リーダー</strong> <span id="print-leader"></span></div>
+                <div><strong>現場名</strong> <span id="print-site"></span></div>
+                <div class="full"><strong>作業概要</strong> <span id="print-summary"></span></div>
+              </div>
+            </section>
+
+            <section class="print-section">
+              <h3>作業計画</h3>
+              <table class="print-table" id="print-plan-table">
+                <thead>
+                  <tr>
+                    <th>作業内容</th>
+                    <th>場所又は対象箇所</th>
+                    <th>担当者</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </section>
+
+            <section class="print-section">
+              <h3>危険要因</h3>
+              <div id="print-hazards" class="print-tags"></div>
+            </section>
+
+            <section class="print-section ky-section">
+              <h3>リスクアセスメント KY 活動</h3>
+              <table class="print-table" id="print-risk-table">
+                <thead>
+                  <tr>
+                    <th>起こりうる危険はこれだ！</th>
+                    <th>可能性</th>
+                    <th>重大性</th>
+                    <th>リスク</th>
+                    <th>だから私たちはこうする！</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </section>
+          </div>
+
+          <div class="sheet-lower">
+            <div class="sheet-lower-left">
+              <section class="print-section">
+                <h3>リスクサイズの簡易見積</h3>
+                <p class="risk-note">各評価は優先上の大まかな目安であって、複合要因で高まるリスク、多人数への被災、不測かつ容易に起こりうる影響を軽視しないこと</p>
+                <div class="risk-grid">
+                  <div>
+                    <h4>可能性</h4>
+                    <p>3：日常的または高い頻度で関わる</p>
+                    <p>2：中程度または定期的に関わる</p>
+                    <p>1：低い（ほとんど関わらない）</p>
+                  </div>
+                  <div>
+                    <h4>重大性</h4>
+                    <p>3：重度/致命</p>
+                    <p>2：中程度</p>
+                    <p>1：軽度</p>
+                  </div>
+                  <div>
+                    <h4>リスク算出表</h4>
+                    <table class="risk-matrix">
+                      <tr><th></th><th>重大性3</th><th>重大性2</th><th>重大性1</th></tr>
+                      <tr><th>可能性3</th><td>大</td><td>大</td><td>中</td></tr>
+                      <tr><th>可能性2</th><td>大</td><td>中</td><td>小</td></tr>
+                      <tr><th>可能性1</th><td>中</td><td>小</td><td>小</td></tr>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="sheet-lower-right">
+              <section class="print-section">
+                <h3>作業前チェック</h3>
+                <div class="print-checks">
+                  <div>作業場所の安全確認 → <span id="print-precheck1">-</span></div>
+                  <div>作業人員の健康状態 → <span id="print-precheck2">-</span></div>
+                  <div>適切な保護具と資格 → <span id="print-precheck3">-</span></div>
+                  <div id="print-precheck-other-row"><span id="print-precheck-other-label">ほか</span> → <span id="print-precheck-other">-</span> <span id="print-precheck-other-text"></span></div>
+                  <div class="full">コメント：<span id="print-precheck-comment"></span></div>
+                </div>
+              </section>
+
+              <section class="print-section">
+                <h3>サイン</h3>
+                <div class="print-sign">
+                  <div><strong>参加者サイン</strong></div>
+                  <ul id="print-sign-list"></ul>
+                  <div class="full"><strong>作業員</strong> <span id="print-worker-count"></span>名</div>
+                </div>
+              </section>
+            </div>
+          </div>
+          </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="ui-alert" role="status" aria-live="polite"></div>
+
+  <footer class="app-footer">
+    <p>オフライン利用可。初回アクセス後にキャッシュされます。</p>
+  </footer>
+
+  <script src="./js/vendor/html-to-image.min.js"></script>
+  <script src="./js/vendor/jspdf.umd.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
+

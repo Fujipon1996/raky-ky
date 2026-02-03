@@ -1,0 +1,99 @@
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .preview-wrap,
+  .paper-stage {
+    visibility: visible;
+  }
+
+  #paper,
+  #paper * {
+    visibility: visible;
+  }
+
+  .paper-stage {
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+  }
+
+  #paper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    transform: none !important;
+    width: 297mm;
+    height: 210mm;
+    padding: 8mm;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .sheet-a4 {
+    background: #fff;
+    color: #000;
+    position: relative;
+  }
+
+  .sheet-fit {
+    width: calc(297mm - 16mm);
+    transform-origin: top left;
+    will-change: transform;
+  }
+
+  #paper {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .sheet-landscape {
+    border: none;
+    box-shadow: none;
+  }
+
+  .print-section,
+  .print-table,
+  .risk-matrix {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .risk-level {
+    color: #d4001a;
+    font-weight: 700;
+  }
+
+  .yoshi {
+    color: #d30000;
+    font-weight: 800;
+  }
+}
